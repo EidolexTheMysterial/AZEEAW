@@ -169,6 +169,7 @@ ORIG_COWSAY_CMD=$(where cowsay | rg -v "go/bin" | tail -n 1)
 ORIG_COWTHINK_CMD=$(where cowthink | rg -v "go/bin" | tail -n 1)
 ORIG_LS_CMD=$(where ls | tail -n 1)
 
+
 ### plugins
 
 ## https://github.com/ohmyzsh/ohmyzsh/wiki/plugins
@@ -179,9 +180,9 @@ ORIG_LS_CMD=$(where ls | tail -n 1)
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 
-## plugins from macOS
-# plugins=(aliases brew chucknorris colored-man-pages colorize common-aliases colored-man-pages dnote emoji-clock evalcache fancy-ctrl-z fnm fzf fzf-tab gh git gnu-utils hitchhiker iterm2 jsontools macos macports npm sudo systemadmin vscode web-search zsh-interactive-cd zsh-navigation-tools zsh-autosuggestions zsh-syntax-highlighting)
-plugins=(aliases chucknorris common-aliases colored-man-pages colorize dnote emoji-clock evalcache fancy-ctrl-z fzf fzf-tab gh git gnu-utils hitchhiker jsontools npm sudo systemadmin web-search zsh-interactive-cd zsh-navigation-tools zsh-autosuggestions zsh-syntax-highlighting)
+## plugins from Termux
+# plugins=(aliases chucknorris common-aliases colored-man-pages colorize dnote emoji-clock evalcache fancy-ctrl-z fzf fzf-tab gh git gnu-utils hitchhiker jsontools npm sudo systemadmin web-search zsh-interactive-cd zsh-navigation-tools zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(aliases brew chucknorris colored-man-pages colorize common-aliases colored-man-pages dnote emoji-clock evalcache fancy-ctrl-z fnm fzf fzf-tab gh git gnu-utils hitchhiker iterm2 jsontools macos macports npm sudo systemadmin vscode web-search zsh-interactive-cd zsh-navigation-tools zsh-autosuggestions zsh-syntax-highlighting)
 
 
 ## to use colorize (ccat, cless):
@@ -1793,7 +1794,7 @@ function chk_env {
 
     dir_lst=( "$HOME/.local/config/figlet" "$GNEWS_CACHE_DIR" )
 
-    cmd_lst=( "ansifilter" "bat" "broot" "chafa" "choose" "cowsay" "curl" "espeak" "fd" "file" "figlet" "fnm" "fortune" "fzf" "go" "gping" "hackernews-tui" "jq" "lsd" "mcfly" "lolcat" "nano" "ncurses" "neofetch" "nmap" "onefetch" "pandoc" "poppler" "procs" "ripgrep" "rust" "sd" "shellcheck" "yazi" "zoxide" )
+    cmd_lst=( "ansifilter" "bat" "broot" "chafa" "choose" "cowsay" "curl" "espeak" "fd" "file" "figlet" "fnm" "fortune" "fzf" "go" "gping" "hackernews-tui" "jq" "lsd" "mcfly" "lazygit" "lolcat" "nano" "ncurses" "neofetch" "nmap" "onefetch" "pandoc" "poppler" "procs" "ripgrep" "rust" "sd" "shellcheck" "yazi" "zoxide" )
 
     # Termux specific includes and excludes
     trx_lst=( "root-repo" "x11-repo" "autoconf" "automake" "build-essential" "clang" "dnote" "golang" "hnterm" "make" "ncurses-utils" "nodejs" "ruby" "which" "wuzz" )
