@@ -1,4 +1,4 @@
-### tomdowjr's .zshrc - Termux - 11/30/2026
+### tomdowjr's .zshrc - Termux - 12/02/2026
 
 
 ### ZSH Startup files: https://zsh.sourceforge.io/Intro/intro_3.html
@@ -1126,6 +1126,75 @@ function figclock {
 }
 
 
+function figtimer {
+    local fig_exec st_str hrs mins secs sp_exec
+    local lol_fl cdwn_fl say_fl
+
+    fig_exec=(figlets)
+    sp_exec=(espeak)
+
+    hrs=0
+    mins=0
+    secs=0
+
+    lol_fl=0
+    cdwn_fl=0
+    say_fl=0
+
+    if [[ $(uname) == "Darwin" ]]; then
+        sp_exec=(Say)
+    fi
+
+    if has_flag "$*" 'l' "lol"; then
+        lol_fl=1
+    fi
+
+    if has_flag "$*" 'n' "norm"; then
+        fig_exec=(figlet)
+    fi
+
+    if has_flag "$*" 'd' "down"; then
+        cdwn_fl=1
+
+        shift
+
+        secs=$1
+    fi
+
+    if has_flag "$*" 's' "say"; then
+        say_fl=1
+    fi
+
+
+    st_str="${CCLR}${CDCUR}${CNL}%B"
+
+    while (( secs >= 0 )); do
+        dt_str=$(print -P "$secs")
+
+        if (( lol_fl == 0 )); then
+            print -P "%K{20}${st_str}%F{154}"
+            $fig_exec -- "[ $dt_str ]"
+        else
+            print -P $st_str
+            $fig_exec -- "[ $dt_str ]" | lolcat
+            print ${CDCUR}
+        fi
+
+        if (( say_fl == 1 )); then
+            $sp_exec $secs
+        fi
+
+        (( secs-- ))
+
+        sleep 1
+    done
+
+    $sp_exec "count down complete"
+
+    print ${CECUR}
+}
+
+
 # curl 1st arg, piped to chafa with all other args
 #
 # example:
@@ -1722,7 +1791,7 @@ function chk_env {
 
     dir_lst=( "$HOME/.local/config/figlet" "$GNEWS_CACHE_DIR" )
 
-    cmd_lst=( "ansifilter" "bat" "broot" "chafa" "choose" "cowsay" "curl" "fd" "file" "figlet" "fnm" "fortune" "fzf" "go" "gping" "hackernews-tui" "jq" "lsd" "mcfly" "lolcat" "nano" "ncurses" "neofetch" "nmap" "onefetch" "pandoc" "poppler" "procs" "ripgrep" "rust" "sd" "shellcheck" "yazi" "zoxide" )
+    cmd_lst=( "ansifilter" "bat" "broot" "chafa" "choose" "cowsay" "curl" "espeak" "fd" "file" "figlet" "fnm" "fortune" "fzf" "go" "gping" "hackernews-tui" "jq" "lsd" "mcfly" "lolcat" "nano" "ncurses" "neofetch" "nmap" "onefetch" "pandoc" "poppler" "procs" "ripgrep" "rust" "sd" "shellcheck" "yazi" "zoxide" )
 
     # Termux specific includes and excludes
     trx_lst=( "root-repo" "x11-repo" "autoconf" "automake" "build-essential" "clang" "dnote" "golang" "hnterm" "make" "ncurses-utils" "nodejs" "ruby" "which" "wuzz" )
