@@ -1,4 +1,4 @@
-Algorythmn's ZSH Env for Exploration & Whimsy [AZEEAW]
+Algorythmn's ZSH Env for Exploration And Whimsy [AZEEAW]
 
 A collection of [OhMyZsh] plugins, tools, and custom hand-crafted functions to make ZSH more interactive, colorful, and fun! Built to work on macOS & Termux. Started in Oct '26.
 
