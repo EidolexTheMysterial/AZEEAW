@@ -1,6 +1,6 @@
 Algorythmn's ZSH Env for Exploration And Whimsy [AZEEAW]
 
-A collection of [OhMyZsh] plugins, tools, and custom hand-crafted functions to make ZSH more interactive, colorful, and fun! Built to work on macOS & Termux. Started in Oct '26.
+A collection of [OhMyZsh] plugins, tools, and custom hand-crafted functions to make ZSH more interactive, colorful, and fun! Built to work on macOS & Termux; initial Arch Linux support added (chk_env, chk_updates). Started in Oct '26.
 
 "solid rice script; very cool" - S. Benner
 
