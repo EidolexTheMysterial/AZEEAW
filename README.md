@@ -2,6 +2,8 @@ Algorythmn's ZSH Env for Exploration And Whimsy [AZEEAW]
 
 A collection of [OhMyZsh] plugins, tools, and custom hand-crafted functions to make ZSH more interactive, colorful, and fun! Built to work on macOS & Termux. Started in Oct '26.
 
+"solid rice script; very cool" - S. Benner
+
 Enjoy!
 
 [ See also: https://github.com/EidolexTheMysterial/podman-qemu-setup ]
