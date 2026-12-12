@@ -3877,7 +3877,7 @@ function weather {
 # weather -l -r San Francisco CA 94114
 #
 # (try different formatting)
-# weather -d --fmt '%l: %C'
+# weather -d --fmt "%l: %C"
 #
 '
 #
